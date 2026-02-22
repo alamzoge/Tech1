@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سارا - خبيرة التقنية والهواتف الذكية 📱⚙️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* إعدادات عامة للموقع - لم تتغير للاحتفاظ بالشكل الكيوت والتقني */
+        :root {
+            --primary-color: #ff9a9e;
+            --secondary-color: #fecfef;
+            --tech-dark: #2c3e50;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            background-attachment: fixed;
+            color: var(--tech-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* التصميم الزجاجي */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 2rem;
+            margin: 2rem auto;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .glass-panel.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* قسم الترحيب */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 0.5rem;
+        }
+
+        h1 span {
+            color: #ff6b81;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--tech-dark);
+            background: rgba(255,255,255,0.6);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        /* تأثير العناصر الطافية */
+        .floating-icons {
+            font-size: 3rem;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* قسم المقال التقني */
+        .tech-article {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #4a4a4a;
+            font-weight: 700;
+            margin: 20px 0;
+            padding: 20px;
+            border-right: 4px solid #ff6b81;
+            border-left: 4px solid #ff6b81;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 15px;
+            text-align: justify;
+        }
+
+        /* قسم التقنية والمعالجات */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tech-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f2f6 100%);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .tech-card:hover {
+            transform: scale(1.05);
+            border-color: #ff9a9e;
+        }
+
+        .tech-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .tech-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #2f3542;
+        }
+
+        .tech-desc {
+            font-size: 0.9rem;
+            color: #57606f;
+        }
+
+        /* تصميم زر التمرير */
+        .scroll-down {
+            margin-top: 50px;
+            font-size: 2rem;
+            color: white;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        /* تذييل الصفحة */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="floating-icons">📱 🔬 💻 ⚙️ 🔋</div>
+        <h1>المهندسة <span>سارا</span></h1>
+        <div class="subtitle">خبيرة التقنية والهواتف الذكية 🌐</div>
+        <p style="margin-top: 20px; font-size: 1.2rem; max-width: 600px; line-height: 1.6;">
+            مرحباً بك في مساحتك التقنية. منصة مخصصة لاستعراض التحليلات العميقة في معمارية الهواتف الذكية، تطور المعالجات الدقيقة، وهندسة أنظمة التشغيل.
+        </p>
+        <div class="scroll-down">👇</div>
+    </header>
+
+    <section class="glass-panel" id="overview">
+        <h2>🔬 خبرة تقنية متعمقة 🔬</h2>
+        <div class="tech-article">
+            تتمتع سارا بفهم استثنائي لمعمارية الأنظمة على شريحة (SoC) وتطور تقنيات التصنيع المتقدمة. 
+            خبرتها لا تقتصر على مقارنة المواصفات السطحية، بل تمتد لتحليل كفاءة استهلاك الطاقة (Power Efficiency)،
+            وإدارة الحرارة داخل هياكل الهواتف المحمولة عبر تقنيات التبريد بغرف البخار (Vapor Chambers). 
+            كما تمتلك قدرة عالية على تحليل الفروقات الجوهرية بين بيئات الأندرويد المفتوحة وأنظمة iOS المغلقة، 
+            مما يجعلها مرجعاً تقنياً موثوقاً في تقييم أداء الأجهزة الذكية.
+        </div>
+    </section>
+
+    <section class="glass-panel" id="tech-skills">
+        <h2>⚙️ التخصصات التقنية الدقيقة ⚙️</h2>
+        <p>تحليل لأهم المكونات المادية (Hardware) والبرمجية (Software) في عالم الهواتف.</p>
+        
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-icon">🐉</div>
+                <div class="tech-title">Snapdragon & ARM</div>
+                <div class="tech-desc">تحليل أداء أنوية Kryo ومعمارية ARM v9، بالإضافة إلى قدرات المعالجة العصبية (NPU).</div>
+            </div>
+            
+            <div class="tech-card">
+                <div class="tech-icon">🍏</div>
+                <div class="tech-title">Apple Silicon</div>
+                <div class="tech-desc">دراسة شرائح A-Series وتأثير الذاكرة الموحدة (Unified Memory) على استقرار الأداء.</div>
+            </div>
+            
+            <div class="tech-card">
+                <div class="tech-icon">🔋</div>
+                <div class="tech-title">إدارة الطاقة</div>
+                <div class="tech-desc">تقييم سرعات الشحن وتقنيات الحفاظ على صحة بطاريات الليثيوم أيون على المدى الطويل.</div>
+            </div>
+            
+            <div class="tech-card">
+                <div class="tech-icon">📱</div>
+                <div class="tech-title">تقنيات العرض LTPO</div>
+                <div class="tech-desc">فهم تقنيات التحديث المتغير (Variable Refresh Rate) لتحسين استهلاك الطاقة في شاشات OLED.</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>صُنع لتسليط الضوء على الخبرة التقنية الفائقة.. سارا © 2026</p>
+    </footer>
+
+    <script>
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-panel').forEach(panel => {
+            observer.observe(panel);
+        });
+    </script>
+</body>
+</html>
